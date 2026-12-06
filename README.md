@@ -10,14 +10,15 @@ To run `npm` tasks (from the theme folder):
 $ docker run -it --rm -v "$(pwd)":/usr/src/app -w /usr/src/app node npm <command>
 ```
 
-To grab the latest database for working on locally, assuming you have valid
-credentials in `~/.aws/credentials`
+To import a database dump already saved as `/tmp/database.sql`, first create
+`.env.mysql` and `.env.wordpress` from their `.example` files and configure the
+same database name, user, and password in both. The dump must be downloaded
+separately; this repository does not include a database-fetch script.
 
 ```
 $ source ./.env.mysql
 $ docker compose up -d mysql
-$ docker compose cp /tmp/database.sql mysql:/tmp/database.sql
-$ docker compose exec -d mysql \
+$ docker compose exec -T mysql \
   mysql -h 127.0.0.1 \
   -u "$MYSQL_USER" "$MYSQL_DATABASE" \
   -p"$MYSQL_PASSWORD" < /tmp/database.sql
